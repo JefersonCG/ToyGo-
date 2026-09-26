@@ -21,6 +21,12 @@ Para visão executiva do que já foi concluído, pendências, riscos e roadmap, 
 - Venda cruzada de bomboniere passando pelo `InventoryEngine` e refletindo no ledger financeiro pela camada `application`.
 - Schema MariaDB preparado para responsáveis, crianças, ativos de recreação, sessões e linhas de cobrança.
 
+## Preços atualizados em todos os terminais (requisito do roadmap)
+
+Hoje os preços exibidos no painel operacional são dados de demonstração no código; ainda não existe cadastro persistente de preços nem atualização automática entre terminais. O cadastro de produtos e preços pertence à Etapa 5 do [roadmap executivo](README_EXECUTIVO.md).
+
+Quando houver mais de um terminal na unidade, todos consultarão o mesmo servidor local ToyGo!, que será a fonte dos preços dessa unidade. Após salvar uma alteração, os terminais devem receber ou detectar a nova versão sem reiniciar, e novas consultas e vendas devem usar o preço vigente. Um carrinho aberto com preço anterior deve mostrar a divergência e exigir revisão antes do fechamento; a venda concluída preserva o preço efetivamente cobrado. A operação local continua disponível sem conexão com a Central. A arquitetura prevista está em [fronteiras de módulos](docs/architecture/MODULE_BOUNDARIES.md).
+
 ## Módulo fiscal obrigatório no roadmap
 
 O ToyGo! passa a tratar o módulo fiscal brasileiro como entrega obrigatória de produto, não apenas como integração futura. A especificação executiva inclui Editor de Cupom & Etiquetas, configuração SEFAZ/NFC-e (certificado A1 ou A3), FCP por NCM, disclosure de tributos aproximados (Lei 12.741/2012), contingência automática para séries 900/901 com prazo legal de retransmissão e retenção manual do gerente (MOC 7.0), emissão offline, fila de envio posterior e impressão térmica ESC/POS. É o mesmo conjunto de correções já validado em produção no MultiPlus+, registrado aqui como requisito antes de existir código fiscal no ToyGo!.

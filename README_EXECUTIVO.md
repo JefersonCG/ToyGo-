@@ -485,6 +485,7 @@ Objetivo:
 Entregas esperadas:
 
 - Cadastro de produtos.
+- Preço de venda persistente por produto e preço por tempo/ativo, com versão, vigência e auditoria de quem alterou.
 - Cadastro de categorias.
 - Cadastro de brinquedos/carrinhos/ativos.
 - Cadastro de preços por tempo.
@@ -494,10 +495,15 @@ Entregas esperadas:
 - Estoque inicial e ajuste manual com ledger.
 - Campos fiscais por produto quando aplicável.
 - Dados fiscais da empresa usados por cupom, NFC-e e SEFAZ.
+- Na evolução para vários terminais, um servidor local por unidade deve publicar ou permitir detectar a nova versão do preço após salvar, sem reiniciar os caixas e sem depender da Central.
+- Na finalização, o servidor deve detectar preço defasado no carrinho, devolver o preço vigente para revisão do operador e impedir cobrança silenciosa com valor antigo; a venda concluída guarda o preço efetivamente cobrado.
 
 Critério de aceite:
 
 - Loja consegue configurar produtos, brinquedos, preços e parâmetros fiscais pela interface.
+- No Desktop atual, salvar um preço persiste o valor no MariaDB local e a próxima consulta mostra o valor novo.
+- Quando a unidade tiver dois terminais, salvar um preço no servidor local faz a próxima consulta de ambos mostrar o valor novo, inclusive após desconexão da Central.
+- Um carrinho aberto antes da alteração não fecha silenciosamente com preço defasado; a divergência é exibida e o valor final fica registrado na venda e na auditoria.
 
 ### 7.4 Etapa 6 - Estoque completo e compras
 
@@ -704,6 +710,8 @@ Mitigação: decidir isso antes de codificar o instalador da Etapa 8, não duran
 Risco: se uma unidade precisar de um segundo terminal (segunda catraca, segundo caixa) antes de o core estar desenhado para isso, a solução vira retrabalho estrutural em vez de uma evolução aditiva.
 
 Mitigação: já registrado em `docs/architecture/MODULE_BOUNDARIES.md` ("Servidor ToyGo!, evolução futura") — toda configuração e estado compartilhado deve passar por `packages/integration-ports`, mesmo hoje rodando in-process, para que a troca por um backend compartilhado (mesmo padrão do "Servidor PDV" do MultiPlus+) não exija reescrever `packages/domain`/`packages/application`.
+
+Essa evolução também é necessária para preços: a tabela local da unidade será a fonte, e cada terminal deve perceber alterações salvas sem manter catálogo ou preço independente. O painel atual ainda usa valores de demonstração definidos no código; este requisito permanece pendente na Etapa 5.
 
 ## 9. Recomendação executiva de prioridade
 
